@@ -28,7 +28,7 @@ var pedro = Developer{
 ### `02` &nbsp;what i build with.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java%2Cpython%2Cts%2Cjs%2Cspring%2Creact%2Cnextjs%2Cnodejs%2Cpostgres%2Cmysql%2Cdocker%2Clinux%2Cgit%2Cgithub%2Chtml%2Ccss&perline=8&theme=dark" /><img src="https://skillicons.dev/icons?i=java,python,ts,js,spring,react,nextjs,nodejs,postgres,mysql,docker,linux,git,github,html,css&perline=8&theme=light" alt="Java, Python, TypeScript, JavaScript, Spring, React, Next.js, Node.js, PostgreSQL, MySQL, Docker, Linux, Git, GitHub, HTML, CSS" /></picture>
+  <img src="https://skillicons.dev/icons?i=java,spring,php,laravel,ts,nodejs,bun,python,react,nextjs,postgres,mysql,supabase,docker,linux,bash,git,github&perline=9&theme=dark" alt="Java, Spring, PHP, Laravel, TypeScript, Node.js, Bun, Python, React, Next.js, PostgreSQL, MySQL, Supabase, Docker, Linux, Bash, Git, GitHub" />
 </p>
 
 ### `03` &nbsp;let's build something the internet hasn't seen yet.
