@@ -202,20 +202,19 @@ def linkedin_cover(theme: dict[str, str], faces: str, figure: tuple[str, int, in
 
 
 CARDS = [
-    # name, eyebrow, title, italic part of the title, note (the site's hover comments), detail
-    ("portfolio", "01 / portfolio", "the whole ", "story.", "one more trip through my head.", "pedronhamirre.vercel.app"),
-    ("linkedin", "02 / linkedin", "let's ", "connect.", "the professional version.", "in/pedronhamirre"),
-    ("projects", "03 / projects", "selected ", "work.", "from curious to useful.", "pedronhamirre.vercel.app/projects"),
+    # name, title, italic part of the title, note (the site's hover comments), detail
+    ("portfolio", "the whole ", "story.", "one more trip through my head.", "pedronhamirre.vercel.app"),
+    ("contact", "let's ", "connect.", "a good idea starts a conversation.", "pedronhamirre.vercel.app/#contact"),
+    ("projects", "selected ", "work.", "from curious to useful.", "pedronhamirre.vercel.app/projects"),
 ]
 
 
-def card(theme: dict[str, str], faces: str, eyebrow: str, title: str, title_em: str, note: str, detail: str) -> str:
+def card(theme: dict[str, str], faces: str, title: str, title_em: str, note: str, detail: str) -> str:
     # Outlined like the site's social links.
     background, foreground, muted, border = theme["paper"], theme["ink"], theme["muted"], theme["muted"]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 168" width="400" height="168" role="img" aria-label="{eyebrow.split(' / ')[1]}: {detail}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" width="400" height="140" role="img" aria-label="{title}{title_em} {detail}">
   <style>
     {faces}
-    .eyebrow {{ font: 400 12px "Inter", Arial, sans-serif; text-transform: uppercase; letter-spacing: .5px; }}
     .title {{ font: 500 34px "Newsreader", Georgia, serif; }}
     .title-em {{ font-style: italic; }}
     .note {{ font: 400 17px "Patrick Hand", cursive; }}
@@ -224,16 +223,15 @@ def card(theme: dict[str, str], faces: str, eyebrow: str, title: str, title_em: 
     @keyframes draw {{ from {{ stroke-dashoffset: 1.5; }} }}
     @media (prefers-reduced-motion: reduce) {{ .thread {{ animation: none; }} }}
   </style>
-  <rect x=".75" y=".75" width="398.5" height="166.5" rx="6" fill="{background}" stroke="{border}" stroke-width="1.5"/>
+  <rect x=".75" y=".75" width="398.5" height="138.5" rx="6" fill="{background}" stroke="{border}" stroke-width="1.5"/>
 
-  <text x="26" y="40" fill="{muted}" class="eyebrow">{eyebrow}</text>
   <g transform="translate(350 22)" fill="none" stroke="{foreground}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ARROW_UP_RIGHT}</g>
 
-  <text x="25" y="90" fill="{foreground}" class="title">{title}<tspan class="title-em">{title_em}</tspan></text>
-  <path class="thread" pathLength="1" d="M26 110 C 90 104 150 118 210 108 S 300 102 330 112" fill="none" stroke="{theme['accent']}" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="25" y="62" fill="{foreground}" class="title">{title}<tspan class="title-em">{title_em}</tspan></text>
+  <path class="thread" pathLength="1" d="M26 82 C 90 76 150 90 210 80 S 300 74 330 84" fill="none" stroke="{theme['accent']}" stroke-width="1.6" stroke-linecap="round"/>
 
-  <text x="26" y="136" fill="{muted}" class="note" transform="rotate(-1.5 26 136)">{note}</text>
-  <text x="26" y="156" fill="{foreground}" class="detail">{detail}</text>
+  <text x="26" y="108" fill="{muted}" class="note" transform="rotate(-1.5 26 108)">{note}</text>
+  <text x="26" y="128" fill="{foreground}" class="detail">{detail}</text>
 </svg>
 """
 

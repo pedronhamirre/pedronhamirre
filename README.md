@@ -35,6 +35,6 @@ var pedro = Developer{
 
 <p align="center">
   <a href="https://pedronhamirre.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-portfolio-dark.svg" /><img src="./assets/card-portfolio-light.svg" alt="Portfolio: pedronhamirre.vercel.app" width="32%" /></picture></a>
-  <a href="https://www.linkedin.com/in/pedronhamirre"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-linkedin-dark.svg" /><img src="./assets/card-linkedin-light.svg" alt="LinkedIn: in/pedronhamirre" width="32%" /></picture></a>
+  <a href="https://pedronhamirre.vercel.app/#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-contact-dark.svg" /><img src="./assets/card-contact-light.svg" alt="Let's connect: pedronhamirre.vercel.app/#contact" width="32%" /></picture></a>
   <a href="https://pedronhamirre.vercel.app/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-projects-dark.svg" /><img src="./assets/card-projects-light.svg" alt="Projects: pedronhamirre.vercel.app/projects" width="32%" /></picture></a>
 </p>
