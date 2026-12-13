@@ -1,29 +1,28 @@
-<!-- Header -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Pedro%20Nhamirre&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Design.%20Develop.%20Deploy.&descAlignY=58&descSize=18&animation=fadeIn" alt="Pedro Nhamirre" />
-</p>
+<!--
+  GitHub profile README for PedroNhamirre/PedroNhamirre.
+  The banner and contact cards in assets/ are built from the portfolio's fonts, images and colours:
+  `uv run scripts/build_assets.py [path/to/portfolio]` (defaults to ../portfolio).
+  Each one has a light and a dark version, picked by the viewer's GitHub theme.
+-->
 
 <p align="center">
-  <a href="https://github.com/pedronhamirre">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&lines=Full-Stack+Software+Developer;Java+%2B+Spring+%7C+TypeScript+%2B+React;Building+clean%2C+scalable+systems;Exploring+AI+and+Software+Architecture" alt="Typing SVG" />
+  <a href="https://pedronhamirre.vercel.app/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+      <img src="./assets/banner-light.svg" alt="Pedro, software developer. The anatomy of a curious developer: still curious, still building, still opening tabs." width="100%" />
+    </picture>
   </a>
 </p>
 
-<p align="center">
-  <a href="https://pedronhamirre.vercel.app/"><img src="https://img.shields.io/badge/Website-000000?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website" /></a>
-  <a href="https://www.linkedin.com/in/pedronhamirre"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <!-- <a href="mailto:pedrooliv62@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a> -->
-  <!-- <img src="https://komarev.com/ghpvc/?username=pedronhamirre&style=for-the-badge&color=2c5364&label=Profile+views" alt="Profile views" /> -->
-</p>
+<sub>01 / ABOUT</sub>
 
----
+### oh, hi. i'm *Pedro.*
 
-### 👋 About me
+I'm interested in what happens between "this could work" and something people can actually use. That's the part of building I keep coming back to: understanding a problem, making a first version, and learning what needs to change.
 
-- 🧑‍💻 Full-stack developer who enjoys taking ideas from **design** to **production**
-- 🏗️ Interested in **software architecture**, clean APIs and maintainable systems
-- 🤖 Currently exploring **AI** and how to bring it into real products
-- 🐧 Linux user, container enthusiast, and lifelong learner
+I care about the details that make software feel dependable. Clear decisions. Fewer unnecessary steps. Things that work together, instead of giving someone another problem to solve.
+
+My interests don't stay in one lane. Web3 made me think about trust. Cybersecurity makes me question what could go wrong. AI has me asking what becomes possible next. The thread through all of it is curiosity, followed by the urge to build.
 
 ```go
 package main
@@ -50,42 +49,77 @@ func main() {
 }
 ```
 
-### 🛠️ Tech stack
+<sub>02 / STACK</sub>
 
-**Languages**
+### what i *build with.*
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=java,python,js,ts,html,css&perline=12" alt="Languages" />
-</p>
+<table>
+  <tr>
+    <td><b>Languages</b></td>
+    <td><img src="https://skillicons.dev/icons?i=java,python,js,ts,html,css" alt="Java, Python, JavaScript, TypeScript, HTML, CSS" /></td>
+  </tr>
+  <tr>
+    <td><b>Frameworks</b></td>
+    <td><img src="https://skillicons.dev/icons?i=spring,react,nextjs,nodejs" alt="Spring, React, Next.js, Node.js" /></td>
+  </tr>
+  <tr>
+    <td><b>Data &amp; tooling</b></td>
+    <td><img src="https://skillicons.dev/icons?i=postgres,mysql,docker,linux,git,github" alt="PostgreSQL, MySQL, Docker, Linux, Git, GitHub" /></td>
+  </tr>
+</table>
 
-**Frameworks & Libraries**
+<sub>03 / GITHUB</sub>
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=spring,react,nextjs,nodejs&perline=12" alt="Frameworks" />
-</p>
-
-**Databases, DevOps & Tools**
-
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=postgres,mysql,docker,linux,git,github&perline=12" alt="Tools" />
-</p>
-
-### 📊 GitHub stats
-
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=pedronhamirre&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pedronhamirre&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top languages" />
-</p>
+### still *opening tabs.*
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=pedronhamirre&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=pedronhamirre&show_icons=true&count_private=true&hide_border=true&bg_color=181818&title_color=f1f1ea&icon_color=8bc5a7&text_color=b1b1b1&ring_color=8bc5a7" />
+    <img height="170" src="https://github-readme-stats.vercel.app/api?username=pedronhamirre&show_icons=true&count_private=true&hide_border=true&bg_color=f8f8f6&title_color=191919&icon_color=39745a&text_color=666660&ring_color=39745a" alt="GitHub stats" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=pedronhamirre&layout=compact&langs_count=8&hide_border=true&bg_color=181818&title_color=f1f1ea&text_color=b1b1b1" />
+    <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pedronhamirre&layout=compact&langs_count=8&hide_border=true&bg_color=f8f8f6&title_color=191919&text_color=666660" alt="Top languages" />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=pedronhamirre&theme=tokyo-night&hide_border=true&area=true" alt="Contribution graph" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=pedronhamirre&hide_border=true&background=181818&ring=8bc5a7&fire=8bc5a7&currStreakLabel=8bc5a7&sideLabels=f1f1ea&currStreakNum=f1f1ea&sideNums=f1f1ea&dates=b1b1b1&stroke=424242" />
+    <img src="https://streak-stats.demolab.com?user=pedronhamirre&hide_border=true&background=f8f8f6&ring=39745a&fire=39745a&currStreakLabel=39745a&sideLabels=191919&currStreakNum=191919&sideNums=191919&dates=666660&stroke=d5d5cd" alt="GitHub streak" />
+  </picture>
 </p>
 
-<!-- Footer -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" alt="" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=pedronhamirre&hide_border=true&area=true&bg_color=181818&color=f1f1ea&title_color=f1f1ea&line=8bc5a7&point=f1f1ea&area_color=8bc5a7" />
+    <img src="https://github-readme-activity-graph.vercel.app/graph?username=pedronhamirre&hide_border=true&area=true&bg_color=f8f8f6&color=191919&title_color=191919&line=39745a&point=191919&area_color=39745a" alt="Contribution graph" />
+  </picture>
 </p>
+
+<sub>04 / LET'S TALK</sub>
+
+### let's build something the internet *hasn't seen yet.*
+
+<p align="center">
+  <a href="https://pedronhamirre.vercel.app/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-portfolio-dark.svg" />
+      <img src="./assets/card-portfolio-light.svg" alt="Portfolio: pedronhamirre.vercel.app" width="32%" />
+    </picture>
+  </a>
+  <a href="https://www.linkedin.com/in/pedronhamirre">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-linkedin-dark.svg" />
+      <img src="./assets/card-linkedin-light.svg" alt="LinkedIn: in/pedronhamirre" width="32%" />
+    </picture>
+  </a>
+  <a href="https://pedronhamirre.vercel.app/projects/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-projects-dark.svg" />
+      <img src="./assets/card-projects-light.svg" alt="Projects: pedronhamirre.vercel.app/projects" width="32%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center"><sub>Pedro Nhamirre / I only know that I know nothing</sub></p>
