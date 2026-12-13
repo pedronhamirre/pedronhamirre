@@ -28,7 +28,7 @@ var pedro = Developer{
 ### `02` &nbsp;what i build with.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java,python,ts,js,spring,react,nextjs,nodejs,postgres,mysql,docker,linux,git,github,html,css&perline=8&theme=dark" /><img src="https://skillicons.dev/icons?i=java,python,ts,js,spring,react,nextjs,nodejs,postgres,mysql,docker,linux,git,github,html,css&perline=8&theme=light" alt="Java, Python, TypeScript, JavaScript, Spring, React, Next.js, Node.js, PostgreSQL, MySQL, Docker, Linux, Git, GitHub, HTML, CSS" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java%2Cpython%2Cts%2Cjs%2Cspring%2Creact%2Cnextjs%2Cnodejs%2Cpostgres%2Cmysql%2Cdocker%2Clinux%2Cgit%2Cgithub%2Chtml%2Ccss&perline=8&theme=dark" /><img src="https://skillicons.dev/icons?i=java,python,ts,js,spring,react,nextjs,nodejs,postgres,mysql,docker,linux,git,github,html,css&perline=8&theme=light" alt="Java, Python, TypeScript, JavaScript, Spring, React, Next.js, Node.js, PostgreSQL, MySQL, Docker, Linux, Git, GitHub, HTML, CSS" /></picture>
 </p>
 
 ### `03` &nbsp;let's build something the internet hasn't seen yet.
@@ -38,5 +38,3 @@ var pedro = Developer{
   <a href="https://www.linkedin.com/in/pedronhamirre"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-linkedin-dark.svg" /><img src="./assets/card-linkedin-light.svg" alt="LinkedIn: in/pedronhamirre" width="32%" /></picture></a>
   <a href="https://pedronhamirre.vercel.app/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-projects-dark.svg" /><img src="./assets/card-projects-light.svg" alt="Projects: pedronhamirre.vercel.app/projects" width="32%" /></picture></a>
 </p>
-
-<p align="center"><sub>Pedro Nhamirre / I only know that I know nothing</sub></p>

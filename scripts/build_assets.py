@@ -7,12 +7,15 @@
     uv run scripts/build_assets.py [path/to/portfolio]
 
 Writes a light and a dark version of the banner and of each contact card to
-assets/, mirroring the portfolio's theme toggle.
+assets/, mirroring the portfolio's theme toggle, plus a LinkedIn cover. When
+Chrome is installed, it also exports every one of them as PNG to assets/png/.
 """
 
 import base64
 import io
 import math
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -22,6 +25,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "portfolio").resolve()
 OUT = ROOT / "assets"
+PNG_OUT = OUT / "png"
+PNG_SCALE = 2  # PNGs are exported at twice the SVG size, and images are embedded at that resolution
 
 # Same tokens as the portfolio's app/globals.css.
 THEMES = {
@@ -55,13 +60,14 @@ def font_face(key: str) -> str:
 
 
 def image_href(file: str, width: int, crop_bottom: float = 1.0) -> tuple[str, int, int]:
-    """Return a downscaled WebP data URI and its size; crop_bottom keeps the top part of the image."""
+    """Return a downscaled WebP data URI and its display size; crop_bottom keeps the top part of the image."""
     image = Image.open(PORTFOLIO / "public/images" / file)
     image = image.crop((0, 0, image.width, round(image.height * crop_bottom)))
-    image = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
+    height = round(image.height * width / image.width)
+    image = image.resize((width * PNG_SCALE, height * PNG_SCALE), Image.LANCZOS)
     data = io.BytesIO()
     image.save(data, "WEBP", quality=82, method=6)
-    return "data:image/webp;base64," + base64.b64encode(data.getvalue()).decode(), image.width, image.height
+    return "data:image/webp;base64," + base64.b64encode(data.getvalue()).decode(), width, height
 
 
 def smooth_path(points: list[tuple[float, float]], curviness: float = 0.35) -> str:
@@ -76,9 +82,8 @@ def smooth_path(points: list[tuple[float, float]], curviness: float = 0.35) -> s
     return " ".join(d)
 
 
-def thought_thread() -> str:
-    """The site's tangled 'thought knot' (components/thought-thread.tsx), sized for the banner."""
-    scale, cx, cy = 0.27, 330, 168
+def thought_thread(scale: float, cx: float, cy: float, lead_in: list[tuple[float, float]], lead_out: list[tuple[float, float]]) -> str:
+    """The site's tangled 'thought knot' (components/thought-thread.tsx), centred on (cx, cy) and threaded between two routes."""
 
     def place(x: float, y: float) -> tuple[float, float]:
         return cx + (x - 500) * scale, cy + (y - 420) * scale
@@ -90,9 +95,7 @@ def thought_thread() -> str:
         radius = 70 + 205 * (noise - math.floor(noise))
         knot.append(place(500 + math.cos(angle) * radius * 0.95, 420 + math.sin(angle) * radius * 1.05))
     knot.append(place(620, 440))
-    # In from the left edge, through the knot, then off towards the computer.
-    route = [(-20, 120), (90, 92), (170, 190), (250, 166), knot[0], *knot[1:], (460, 228), (560, 250), (660, 180), (760, 200), (820, 226)]
-    return smooth_path(route)
+    return smooth_path([*lead_in, *knot, *lead_out])
 
 
 ARROW_UP_RIGHT = '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'  # lucide ArrowUpRight, as on the site
@@ -129,7 +132,7 @@ def banner(theme: dict[str, str], faces: str, figure: tuple[str, int, int], comp
   <text x="48" y="66" fill="{theme['ink']}" class="brand">Pedro</text>
   <text x="1232" y="62" fill="{theme['ink']}" class="role" text-anchor="end">software developer</text>
 
-  <path class="thread" pathLength="1" d="{thought_thread()}" fill="none" stroke="{theme['ink']}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="thread" pathLength="1" d="{thought_thread(0.27, 330, 168, [(-20, 120), (90, 92), (170, 190), (250, 166)], [(460, 228), (560, 250), (660, 180), (760, 200), (820, 226)])}" fill="none" stroke="{theme['ink']}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
   <g class="reveal" style="animation-delay: 2.6s">
     <g transform="rotate(-3 540 112)">
@@ -151,6 +154,49 @@ def banner(theme: dict[str, str], faces: str, figure: tuple[str, int, int], comp
     <text x="46" y="394" fill="{theme['ink']}" class="title"><tspan class="title-em">curious developer</tspan><tspan fill="{theme['accent']}">.</tspan></text>
     <text x="620" y="392" fill="{theme['muted']}" class="lede">still curious. still building. still opening tabs.</text>
   </g>
+</svg>
+"""
+
+
+def linkedin_cover(theme: dict[str, str], faces: str, figure: tuple[str, int, int], computer: tuple[str, int, int]) -> str:
+    """The banner recomposed at LinkedIn's 1584x396 cover size. LinkedIn puts the profile photo over the
+    bottom-left corner, so the text sits in the middle and that corner only has the thread running through it."""
+    figure_href, figure_w, figure_h = figure
+    computer_href, computer_w, computer_h = computer
+    thread = thought_thread(0.24, 470, 150, [(-20, 150), (110, 128), (210, 210), (330, 180)], [(560, 175), (700, 140), (850, 175), (980, 120), (1100, 140), (1160, 150)])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396" width="1584" height="396" role="img" aria-label="Pedro Nhamirre, software developer. The anatomy of a curious developer.">
+  <style>
+    {faces}
+    .brand {{ font: 500 36px "Newsreader", Georgia, serif; }}
+    .role {{ font: 400 17px "Inter", Arial, sans-serif; }}
+    .title {{ font: 500 64px "Newsreader", Georgia, serif; }}
+    .title-em {{ font-style: italic; }}
+    .lede {{ font: 400 16px "Inter", Arial, sans-serif; }}
+    .note {{ font: 400 21px "Patrick Hand", cursive; }}
+    .screen {{ font: 400 11px "Inter", Arial, sans-serif; letter-spacing: .5px; }}
+  </style>
+
+  <rect width="1584" height="396" fill="{theme['paper']}"/>
+
+  <text x="48" y="66" fill="{theme['ink']}" class="brand">Pedro</text>
+  <text x="50" y="96" fill="{theme['muted']}" class="role">software developer</text>
+
+  <path d="{thread}" fill="none" stroke="{theme['ink']}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="rotate(-3 640 70)">
+    <text x="640" y="62" fill="{theme['muted']}" class="note">an almost accurate map</text>
+    <text x="640" y="86" fill="{theme['muted']}" class="note">of everything on my mind.</text>
+  </g>
+  <path d="M632 56 612 78M612 66v12h12" fill="none" stroke="{theme['muted']}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <image x="1080" y="50" width="{computer_w}" height="{computer_h}" href="{computer_href}"/>
+  <text x="1146" y="116" fill="#8bc5a7" class="screen">hello, world_</text>
+
+  <image x="1310" y="42" width="{figure_w}" height="{figure_h}" href="{figure_href}"/>
+
+  <text x="598" y="262" fill="{theme['ink']}" class="title">the anatomy of a</text>
+  <text x="598" y="326" fill="{theme['ink']}" class="title"><tspan class="title-em">curious developer</tspan><tspan fill="{theme['accent']}">.</tspan></text>
+  <text x="602" y="368" fill="{theme['muted']}" class="lede">still curious. still building. still opening tabs.</text>
 </svg>
 """
 
@@ -202,12 +248,34 @@ def main() -> None:
     figure = image_href("pedro-mask-cutout.webp", 260, crop_bottom=0.78)
     computer = image_href("retro-computer.webp", 240)
 
+    cover_computer = image_href("retro-computer.webp", 210)
+
     for name, theme in THEMES.items():
         (OUT / f"banner-{name}.svg").write_text(banner(theme, banner_faces, figure, computer))
+        (OUT / f"linkedin-cover-{name}.svg").write_text(linkedin_cover(theme, banner_faces, figure, cover_computer))
         for card_name, *copy in CARDS:
             (OUT / f"card-{card_name}-{name}.svg").write_text(card(theme, card_faces, *copy))
     for file in sorted(OUT.glob("*.svg")):
         print(f"{file.relative_to(ROOT)}  {file.stat().st_size / 1024:.0f} KB")
+    export_pngs()
+
+
+def export_pngs() -> None:
+    """Screenshot each SVG in headless Chrome, with reduced motion so the animations show their final frame."""
+    chrome = next(filter(None, map(shutil.which, ("google-chrome-stable", "google-chrome", "chromium", "chromium-browser"))), None)
+    if not chrome:
+        print("Chrome not found; skipping the PNG export.")
+        return
+    PNG_OUT.mkdir(exist_ok=True)
+    for svg in sorted(OUT.glob("*.svg")):
+        width, height = (int(value) for value in svg.read_text().split('viewBox="0 0 ', 1)[1].split('"', 1)[0].split())
+        png = PNG_OUT / f"{svg.stem}.png"
+        subprocess.run(
+            [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-prefers-reduced-motion",
+             f"--force-device-scale-factor={PNG_SCALE}", f"--window-size={width},{height}", f"--screenshot={png}", svg.as_uri()],
+            check=True, capture_output=True,
+        )
+        print(f"{png.relative_to(ROOT)}  {width * PNG_SCALE}x{height * PNG_SCALE}")
 
 
 if __name__ == "__main__":
