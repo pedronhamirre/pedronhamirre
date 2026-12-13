@@ -6,52 +6,26 @@
 -->
 
 <p align="center">
-  <a href="https://pedronhamirre.vercel.app/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-      <img src="./assets/banner-light.svg" alt="Pedro, software developer. The anatomy of a curious developer: still curious, still building, still opening tabs." width="100%" />
-    </picture>
-  </a>
+  <a href="https://pedronhamirre.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" /><img src="./assets/banner-light.svg" alt="Pedro, software developer. The anatomy of a curious developer: still curious, still building, still opening tabs." width="100%" /></picture></a>
 </p>
 
-<sub>01 / ABOUT</sub>
+### `01` &nbsp;oh, hi. i'm *Pedro.*
 
-### oh, hi. i'm *Pedro.*
+I'm interested in what happens between "this could work" and something people can actually use: understanding a problem, shipping a first version, and learning what needs to change.
 
-I'm interested in what happens between "this could work" and something people can actually use. That's the part of building I keep coming back to: understanding a problem, making a first version, and learning what needs to change.
-
-I care about the details that make software feel dependable. Clear decisions. Fewer unnecessary steps. Things that work together, instead of giving someone another problem to solve.
-
-My interests don't stay in one lane. Web3 made me think about trust. Cybersecurity makes me question what could go wrong. AI has me asking what becomes possible next. The thread through all of it is curiosity, followed by the urge to build.
+My interests don't stay in one lane. **Cybersecurity** makes me question what could go wrong, and **AI** has me asking what becomes possible next.
 
 ```go
-package main
-
-import "fmt"
-
-type Developer struct {
-	Name      string
-	Focus     string
-	SkilledIn []string
-}
-
-func main() {
-	me := Developer{
-		Name:  "Pedro Nhamirre",
-		Focus: "Design. Develop. Deploy.",
-		SkilledIn: []string{
-			"Java", "Spring", "TypeScript", "React", "Next.js", "Node.js",
-			"Python", "SQL", "Docker", "Linux", "RESTful APIs", "AI",
-		},
-	}
-
-	fmt.Printf("Hi, I'm %s — %s\nSkills: %v\n", me.Name, me.Focus, me.SkilledIn)
+var pedro = Developer{
+	Role:      "Software Developer",
+	Focus:     "Design. Develop. Deploy.",
+	Education: "Information Technology @ UCM",
+	Interests: []string{"AI", "Cybersecurity", "Software architecture"},
+	Motto:     "Still curious. Still building. Still opening tabs.",
 }
 ```
 
-<sub>02 / STACK</sub>
-
-### what i *build with.*
+### `02` &nbsp;what i *build with.*
 
 <table>
   <tr>
@@ -68,9 +42,7 @@ func main() {
   </tr>
 </table>
 
-<sub>03 / GITHUB</sub>
-
-### still *opening tabs.*
+### `03` &nbsp;still *opening tabs.*
 
 <p align="center">
   <picture>
@@ -90,36 +62,12 @@ func main() {
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=pedronhamirre&hide_border=true&area=true&bg_color=181818&color=f1f1ea&title_color=f1f1ea&line=8bc5a7&point=f1f1ea&area_color=8bc5a7" />
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=pedronhamirre&hide_border=true&area=true&bg_color=f8f8f6&color=191919&title_color=191919&line=39745a&point=191919&area_color=39745a" alt="Contribution graph" />
-  </picture>
-</p>
-
-<sub>04 / LET'S TALK</sub>
-
-### let's build something the internet *hasn't seen yet.*
+### `04` &nbsp;let's build something the internet *hasn't seen yet.*
 
 <p align="center">
-  <a href="https://pedronhamirre.vercel.app/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-portfolio-dark.svg" />
-      <img src="./assets/card-portfolio-light.svg" alt="Portfolio: pedronhamirre.vercel.app" width="32%" />
-    </picture>
-  </a>
-  <a href="https://www.linkedin.com/in/pedronhamirre">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-linkedin-dark.svg" />
-      <img src="./assets/card-linkedin-light.svg" alt="LinkedIn: in/pedronhamirre" width="32%" />
-    </picture>
-  </a>
-  <a href="https://pedronhamirre.vercel.app/projects/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-projects-dark.svg" />
-      <img src="./assets/card-projects-light.svg" alt="Projects: pedronhamirre.vercel.app/projects" width="32%" />
-    </picture>
-  </a>
+  <a href="https://pedronhamirre.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-portfolio-dark.svg" /><img src="./assets/card-portfolio-light.svg" alt="Portfolio: pedronhamirre.vercel.app" width="32%" /></picture></a>
+  <a href="https://www.linkedin.com/in/pedronhamirre"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-linkedin-dark.svg" /><img src="./assets/card-linkedin-light.svg" alt="LinkedIn: in/pedronhamirre" width="32%" /></picture></a>
+  <a href="https://pedronhamirre.vercel.app/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-projects-dark.svg" /><img src="./assets/card-projects-light.svg" alt="Projects: pedronhamirre.vercel.app/projects" width="32%" /></picture></a>
 </p>
 
 <p align="center"><sub>Pedro Nhamirre / I only know that I know nothing</sub></p>
